@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.mypy_cache/
+workspace/
+*.duckdb
+*.duckdb.wal
+.DS_Store
+
+# MDA-01 generated sample files
+.mda-work/
+
+# P5-C quickstart outputs (ported from PR #9)
+.qs/
+.venv-*/
+/ws/
+p5_mcp_demo_out/
+p5_mcp_inspector_out/
+# MDA-01 demo and verification outputs
+demo-*/
+
+# MDA-02 generated demo and journey outputs
+journey-*/

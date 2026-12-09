@@ -1,0 +1,117 @@
+{
+  "entities": [
+    {
+      "asset_id": "main.work_orders",
+      "entity_id": "work_order",
+      "evidence_refs": [],
+      "grain": "one work order",
+      "key_columns": [
+        "order_id"
+      ],
+      "label": "Work order",
+      "status": "confirmed"
+    },
+    {
+      "asset_id": "main.parts_used",
+      "entity_id": "part_line",
+      "evidence_refs": [],
+      "grain": "one part line",
+      "key_columns": [
+        "part_line_id"
+      ],
+      "label": "Part line",
+      "status": "confirmed"
+    }
+  ],
+  "measures": [
+    {
+      "aggregation": "sum",
+      "column": "labor_cents",
+      "entity_id": "work_order",
+      "filters": [
+        {
+          "column": "status",
+          "op": "eq",
+          "value": "completed"
+        }
+      ],
+      "measure_id": "completed_labor",
+      "null_policy": "reject",
+      "status": "confirmed",
+      "unit": "cents"
+    },
+    {
+      "aggregation": "sum",
+      "column": "cost_cents",
+      "entity_id": "part_line",
+      "filters": [
+        {
+          "column": "state",
+          "op": "eq",
+          "value": "installed"
+        }
+      ],
+      "measure_id": "installed_parts",
+      "null_policy": "reject",
+      "status": "confirmed",
+      "unit": "cents"
+    }
+  ],
+  "metrics": [
+    {
+      "base_entity": "work_order",
+      "definition": "Sum of labor on completed work orders in cents.",
+      "label": "Completed labor total",
+      "measure_refs": [
+        "completed_labor"
+      ],
+      "metric_id": "completed_labor_total",
+      "operation": "sum",
+      "provenance": {
+        "authority": "operator"
+      },
+      "status": "confirmed",
+      "time_scope": "snapshot",
+      "version": "1"
+    },
+    {
+      "base_entity": "work_order",
+      "definition": "Completed labor minus installed parts on those work orders in cents.",
+      "label": "Labor net of parts",
+      "measure_refs": [
+        "completed_labor",
+        "installed_parts"
+      ],
+      "metric_id": "labor_net_of_parts",
+      "operation": "difference",
+      "provenance": {
+        "authority": "operator"
+      },
+      "relationship_ref": "order_parts",
+      "status": "confirmed",
+      "time_scope": "snapshot",
+      "version": "1"
+    }
+  ],
+  "provenance": {
+    "authority": "operator"
+  },
+  "relationships": [
+    {
+      "cardinality": "one_to_many",
+      "evidence_refs": [],
+      "left_entity": "work_order",
+      "left_key": "order_id",
+      "null_policy": "reject",
+      "orphan_policy": "reject",
+      "relationship_id": "order_parts",
+      "right_entity": "part_line",
+      "right_key": "order_id",
+      "status": "confirmed"
+    }
+  ],
+  "schema_version": "p3.semantic.1",
+  "scope_id": "scope-field",
+  "semantic_id": "field_service",
+  "version": "1"
+}

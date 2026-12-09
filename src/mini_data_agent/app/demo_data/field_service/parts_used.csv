@@ -1,0 +1,6 @@
+part_line_id,order_id,state,cost_cents
+1,1,installed,12000
+2,1,installed,3000
+3,2,returned,5000
+4,4,installed,22000
+5,3,installed,4000

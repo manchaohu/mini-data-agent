@@ -1,0 +1,57 @@
+# MDA-02 professional extra. Resolved with pip 24.0 on CPython 3.11.15, linux x86_64, clean virtualenv, 2026-12-07:
+#   pip install ".[professional]"          (pip check: no broken requirements)
+# Directly pinned in pyproject.toml (extra "professional"): great_expectations, scipy, ruptures, metricflow, PyYAML range.
+# Everything else is the observed transitive closure, recorded for audit with the license from installed metadata.
+# The core pins (duckdb, sqlglot) are unchanged; metricflow only requires sqlglot>=20, so 30.35.0 satisfies it.
+# License notes: certifi MPL-2.0 and tqdm MPL-2.0 AND MIT are weak copyleft, used unmodified, optional extras only;
+# python-dateutil is Apache-2.0 / BSD-3-Clause dual; the scipy and numpy wheels bundle BLAS and runtime libraries
+# (BSD-3-Clause, GCC runtime exception). No GPL, AGPL, BUSL or SSPL component is in the closure.
+# Upstream: great_expectations https://github.com/fivetran/great_expectations (Apache-2.0),
+# metricflow https://github.com/dbt-labs/metricflow (Apache-2.0 at 0.214.0), ruptures https://github.com/deepcharles/ruptures (BSD-2-Clause),
+# scipy https://github.com/scipy/scipy (BSD-3-Clause).
+altair==6.3.0                        # BSD License
+annotated-types==0.8.0               # MIT
+attrs==26.1.0                        # MIT
+certifi==2026.11.20                  # MPL-2.0
+cffi==2.1.1                          # MIT-0
+charset-normalizer==3.5.3            # MIT
+cryptography==51.0.1                 # Apache-2.0 OR BSD-3-Clause
+duckdb==2.0.1                        # MIT License
+great_expectations==1.25.0           # Apache-2.0
+idna==3.21                           # BSD-3-Clause
+importlib_metadata==10.2.0           # Apache-2.0
+Jinja2==3.1.6                        # BSD License
+jsonschema==4.26.0                   # MIT
+jsonschema-specifications==2025.9.1  # MIT
+lazy-importer==0.1.0                 # Apache-2.0
+MarkupSafe==3.0.4                    # BSD-3-Clause
+marshmallow==4.4.0                   # MIT
+metricflow==0.214.0                  # Apache-2.0
+mistune==3.4.0                       # BSD-3-Clause
+more-itertools==10.8.0               # MIT
+narwhals==2.30.0                     # MIT
+numpy==2.4.6                         # BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0
+packaging==26.4                      # Apache-2.0 OR BSD-2-Clause
+pandas==3.1.2                        # BSD-3-Clause
+pycparser==3.12                      # BSD-3-Clause
+pydantic==2.14.4                     # MIT
+pydantic_core==2.50.5                # MIT
+pyparsing==3.3.3                     # MIT
+python-dateutil==2.9.0.post0         # Dual License
+PyYAML==6.0.4                        # MIT
+RapidFuzz==3.14.7                    # MIT
+referencing==0.37.0                  # MIT
+requests==2.34.2                     # Apache-2.0
+rpds-py==2026.9.1                    # MIT
+ruamel.yaml==0.19.1                  # MIT
+ruptures==1.1.10                     # BSD-2-Clause
+scipy==1.17.1                        # BSD License
+six==1.17.0                          # MIT
+sqlglot==30.35.0                     # MIT
+tabulate==0.10.0                     # MIT
+tqdm==4.70.1                         # MPL-2.0 AND MIT
+typing-inspection==0.4.5             # MIT
+typing_extensions==4.16.0            # PSF-2.0
+tzlocal==5.4.5                       # MIT
+urllib3==2.8.0                       # MIT
+zipp==4.1.2                          # MIT

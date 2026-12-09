@@ -1,0 +1,10 @@
+{
+  "schema": "mda.import.1",
+  "dataset_id": "saas_billing",
+  "scope_id": "scope-saas",
+  "sources": [
+    {"path": "accounts.csv", "format": "csv", "asset": "accounts"},
+    {"path": "invoices.csv", "format": "csv", "asset": "invoices"},
+    {"path": "billing_notes.csv", "format": "csv", "asset": "billing_notes", "visibility": "hidden"}
+  ]
+}

@@ -1,0 +1,67 @@
+[build-system]
+# setuptools 77 is the first release that accepts an SPDX `license` expression and `license-files` (PEP 639).
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mini-data-agent"
+version = "0.4.0a1"
+description = "A small, governed Data Agent reference framework for teaching and demonstration: DuckDB gateway, operator-confirmed semantics, checkable evidence, MCP and example data apps (research preview)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "manchaohu" }]
+keywords = ["data agent", "llm", "duckdb", "semantic layer", "mcp", "teaching", "reference implementation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Database",
+    "Topic :: Education",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "duckdb==2.0.1",
+    "sqlglot==30.35.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+# P5 optional local stdio MCP adapter. Official SDK, tag v2.3.0, MIT.
+mcp = ["mcp==2.3.0"]
+# MDA-01 optional lightweight Streamlit pages (Data Explorer, Trusted BI). Streamlit is Apache-2.0.
+ui = ["streamlit==1.67.0"]
+# MDA-02 optional professional applications. Real third-party calls: Great Expectations Core (quality
+# rules), SciPy (statistics), ruptures (change points), MetricFlow's semantic-interfaces parser
+# (configuration import). All Apache-2.0 or BSD. The core install does not need any of them.
+professional = [
+    "great_expectations==1.25.0",
+    "scipy==1.17.1",
+    "ruptures==1.1.10",
+    "metricflow==0.214.0",
+    "PyYAML>=6.0.4,<7",
+]
+
+[project.scripts]
+mini-data-agent-mcp = "mini_data_agent.mcp_adapter.cli:main"
+mda = "mini_data_agent.app.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mini_data_agent = ["bundled_skills/*.md", "bundled_skills/*.json", "app/demo_data/*/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+
+[project.urls]
+Homepage = "https://github.com/manchaohu/mini-data-agent"
+Documentation = "https://github.com/manchaohu/mini-data-agent/tree/main/docs"
+Changelog = "https://github.com/manchaohu/mini-data-agent/blob/main/CHANGELOG.md"
+Issues = "https://github.com/manchaohu/mini-data-agent/issues"

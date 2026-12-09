@@ -1,0 +1,10 @@
+{
+  "schema": "mda.import.1",
+  "dataset_id": "field_service",
+  "scope_id": "scope-field",
+  "sources": [
+    {"path": "work_orders.csv", "format": "csv", "asset": "work_orders"},
+    {"path": "parts_used.parquet", "format": "parquet", "asset": "parts_used"},
+    {"path": "field.duckdb", "format": "duckdb", "table": "technicians", "asset": "technicians"}
+  ]
+}

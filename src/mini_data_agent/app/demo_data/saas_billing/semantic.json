@@ -1,0 +1,133 @@
+{
+  "entities": [
+    {
+      "asset_id": "main.accounts",
+      "entity_id": "account",
+      "evidence_refs": [],
+      "grain": "one account",
+      "key_columns": [
+        "account_id"
+      ],
+      "label": "Account",
+      "status": "confirmed"
+    },
+    {
+      "asset_id": "main.invoices",
+      "entity_id": "invoice",
+      "evidence_refs": [],
+      "grain": "one invoice",
+      "key_columns": [
+        "invoice_id"
+      ],
+      "label": "Invoice",
+      "status": "confirmed"
+    }
+  ],
+  "measures": [
+    {
+      "aggregation": "sum",
+      "column": "commit_cents",
+      "entity_id": "account",
+      "filters": [
+        {
+          "column": "status",
+          "op": "eq",
+          "value": "active"
+        }
+      ],
+      "measure_id": "active_commit",
+      "null_policy": "reject",
+      "status": "confirmed",
+      "unit": "cents"
+    },
+    {
+      "aggregation": "sum",
+      "column": "amount_cents",
+      "entity_id": "invoice",
+      "filters": [
+        {
+          "column": "status",
+          "op": "eq",
+          "value": "paid"
+        }
+      ],
+      "measure_id": "paid_invoice_amount",
+      "null_policy": "reject",
+      "status": "confirmed",
+      "unit": "cents"
+    }
+  ],
+  "metrics": [
+    {
+      "base_entity": "account",
+      "definition": "Sum of annual commitments of active accounts in cents.",
+      "label": "Active commitment",
+      "measure_refs": [
+        "active_commit"
+      ],
+      "metric_id": "active_commitment",
+      "operation": "sum",
+      "provenance": {
+        "authority": "operator"
+      },
+      "status": "confirmed",
+      "time_scope": "snapshot",
+      "version": "1"
+    },
+    {
+      "base_entity": "invoice",
+      "definition": "Sum of paid invoice amounts in cents.",
+      "label": "Paid invoice total",
+      "measure_refs": [
+        "paid_invoice_amount"
+      ],
+      "metric_id": "paid_invoice_total",
+      "operation": "sum",
+      "provenance": {
+        "authority": "operator"
+      },
+      "status": "confirmed",
+      "time_scope": "snapshot",
+      "version": "1"
+    },
+    {
+      "base_entity": "account",
+      "definition": "Active commitments minus paid invoices of those accounts in cents.",
+      "label": "Commitment gap",
+      "measure_refs": [
+        "active_commit",
+        "paid_invoice_amount"
+      ],
+      "metric_id": "commitment_gap",
+      "operation": "difference",
+      "provenance": {
+        "authority": "operator"
+      },
+      "relationship_ref": "account_invoices",
+      "status": "confirmed",
+      "time_scope": "snapshot",
+      "version": "1"
+    }
+  ],
+  "provenance": {
+    "authority": "operator"
+  },
+  "relationships": [
+    {
+      "cardinality": "one_to_many",
+      "evidence_refs": [],
+      "left_entity": "account",
+      "left_key": "account_id",
+      "null_policy": "reject",
+      "orphan_policy": "reject",
+      "relationship_id": "account_invoices",
+      "right_entity": "invoice",
+      "right_key": "account_id",
+      "status": "confirmed"
+    }
+  ],
+  "schema_version": "p3.semantic.1",
+  "scope_id": "scope-saas",
+  "semantic_id": "saas_billing",
+  "version": "1"
+}

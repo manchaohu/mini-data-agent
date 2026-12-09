@@ -1,0 +1,11 @@
+# Resolved with pip on Python 3.12.3, linux x86_64, from a clean virtualenv
+# after `pip install ".[dev]"`. The local project is not pinned here.
+# P2 adds no runtime or test dependency. setuptools and wheel stay build tools
+# and are supplied by pip build isolation; they are not pinned in this file.
+duckdb==2.0.1
+sqlglot==30.35.0
+pytest==9.2.0
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.0

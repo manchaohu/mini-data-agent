@@ -1,0 +1,9 @@
+Mini Data Agent
+Copyright 2026 manchaohu and the Mini Data Agent contributors
+
+This product includes software developed by the Mini Data Agent contributors.
+
+Third-party components keep their own licenses; see docs/release/THIRD_PARTY_LICENSES.md
+in the source repository (https://github.com/manchaohu/mini-data-agent).
+No third-party code is vendored in this distribution, and no third-party NOTICE file was
+found in the audited runtime and optional dependency closures, so none is reproduced here.

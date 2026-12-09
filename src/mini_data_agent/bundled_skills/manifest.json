@@ -1,0 +1,19 @@
+{
+  "schema_version": "p2.skills.1",
+  "skills": [
+    {
+      "id": "data_discovery",
+      "version": "1.0.0",
+      "summary": "Discover allowed assets and columns with registry tools, then profile row counts and distinct counts.",
+      "required_tools": ["list_assets", "describe_asset", "profile_asset"],
+      "body_ref": "data_discovery.md"
+    },
+    {
+      "id": "bounded_analysis",
+      "version": "1.0.0",
+      "summary": "Compute only an aggregate the user defined explicitly. If the metric or the inclusion rule is ambiguous, clarify or abstain.",
+      "required_tools": ["describe_asset", "execute_query"],
+      "body_ref": "bounded_analysis.md"
+    }
+  ]
+}
